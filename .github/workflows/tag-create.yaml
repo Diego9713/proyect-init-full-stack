@@ -1,0 +1,24 @@
+name: Crear Tag Automaticamente en Merge
+on:
+  push:
+    branches:
+      - main  # Cambia a 'master' si es el nombre de tu rama principal
+
+jobs:
+  crear-tag:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write  # Permiso necesario para crear tags y releases en el repositorio
+    steps:
+      - name: Checkout del código
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Generar e incrementar tag
+        uses: anothrNick/github-tag-action@1.69.0  # Acción de la comunidad para control de versiones
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          DEFAULT_BUMP: patch   # Incrementa el último número (ej: 0.0.X)
+          WITH_V: true          # Añade la letra "v" al tag (ej: v1.0.0)
+          RELEASE_BRANCHES: main # Define en qué ramas se debe crear el tag
