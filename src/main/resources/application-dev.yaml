@@ -1,0 +1,16 @@
+quarkus:
+  log:
+    category:
+      "io.quarkus.category":
+        level: INFO
+  http:
+    port: 9091
+  datasource:
+    db-kind: h2
+    jdbc:
+      #url: jdbc:h2:mem:default;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;INIT=RUNSCRIPT FROM 'classpath:import.sql'
+      url: jdbc:h2:mem:default;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    username: sa
+  hibernate-orm:
+    database:
+      generation: drop-and-create
